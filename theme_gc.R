@@ -1,26 +1,19 @@
 library(ggplot2)
-library(showtext)
-
-font_add_google("Roboto Condensed", "robocop")
-# Requires that Roboto fonts already installed to machine and registered
-# Fancy font for titles and stuff
-font_add("Playfair Display", "playfairdisplay-variablefont_wght.ttf")
-#monospace font
-font_add_google("Fira Code", "fira")
-font_add("Fira Code", "firacode-variablefont_wght.ttf")
-
-
-showtext_auto()
+# Uses the IBM Plex fonts installed on this machine (https://fonts.google.com/?query=IBM+Plex).
+# System fonts need a ragg device: ggsave(device = ragg::agg_png), or
+# knitr::opts_chunk$set(dev = "ragg_png") in Quarto.
 
 # My own ggplot2 theme
 theme_gc <- function(modern = TRUE, fill_gray = TRUE){
   if (modern == TRUE) {
-    custom_font <- c("robocop") 
+    custom_font <- c("IBM Plex Sans Condensed") 
   } else {
-    custom_font <- c("Playfair Display")
+    custom_font <- c("IBM Plex Serif")
   }
   ggplot2::theme_minimal(
-    base_size = 18,
+    base_size = 9,
+    base_line_size = 18 / 22,
+    base_rect_size = 18 / 22,
     base_family = custom_font) +
     ggplot2::theme(
       plot.background = element_rect(
